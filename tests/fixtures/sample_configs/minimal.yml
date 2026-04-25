@@ -1,0 +1,5 @@
+ai:
+  enabled: false
+
+security:
+  enabled: false

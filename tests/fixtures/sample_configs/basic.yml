@@ -1,0 +1,11 @@
+vcaias:
+  version: 1
+
+ai:
+  enabled: true
+  primary_provider: anthropic
+  timeout_seconds: 5
+
+security:
+  enabled: true
+  block_on_critical: true

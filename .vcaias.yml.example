@@ -1,0 +1,72 @@
+vcaias:
+  version: 1
+
+ai:
+  enabled: true
+  primary_provider: anthropic
+  fallback_order: [openai, ollama]
+  timeout_seconds: 8
+  providers:
+    anthropic:
+      model: claude-sonnet-4-20250514
+      api_key_env: ANTHROPIC_API_KEY
+    openai:
+      model: gpt-4o
+      api_key_env: OPENAI_API_KEY
+    ollama:
+      model: codellama:13b
+      host: http://localhost:11434
+
+analysis:
+  pre_commit:
+    enabled: true
+    severity_threshold: medium
+    max_findings_before_block: 3
+    languages: [python, javascript, typescript, java, go, rust, c, cpp]
+    context_lines: 20
+  cache:
+    enabled: true
+    ttl_hours: 24
+
+security:
+  enabled: true
+  block_on_critical: true
+  ai_augmentation: true
+  cve_check: true
+  license_check: true
+  allowed_licenses: [MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC]
+  custom_rules: []
+
+merge:
+  predict_before_merge: true
+  semantic_analysis: true
+  divergence_alert_days: 7
+
+docs:
+  enabled: true
+  auto_generate_on_commit: true
+  auto_commit_docs: false
+  ask_context_questions: true
+  max_questions: 3
+  output_format: markdown
+  sections:
+    - overview
+    - installation
+    - usage
+    - api_reference
+    - configuration
+    - examples
+
+plugins:
+  enabled: true
+  # VCAIAS auto-discovers plugins from installed packages that declare
+  # entry points under the "vcaias.plugins" group in their pyproject.toml:
+  #
+  #   [project.entry-points."vcaias.plugins"]
+  #   my-plugin = "my_package:MyPlugin"
+  #
+  # Install the plugin package and it will be loaded automatically.
+  # Available plugin types:
+  #   VcaiasPlugin      — generic lifecycle + hook plugin
+  #   LanguagePlugin    — adds a new programming language
+  #   AIProviderPlugin  — adds a new LLM provider
